@@ -15,7 +15,7 @@ jobs:
       name: pypi
       url: https://pypi.org/project/mcp-jupyter/
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
 
     - name: Get current version from pyproject.toml
       id: get_version
@@ -37,18 +37,19 @@ jobs:
         fi
 
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@v6
+      uses: astral-sh/setup-uv@v6.8.0
       with:
         version: "latest"
+        enable-cache: false
 
     - name: Build Package
       run: uv build
-      
+
     - name: Upload to GitHub Release
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         gh release upload ${{ github.event.release.tag_name }} dist/*
-  
+
     - name: Publish package to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
